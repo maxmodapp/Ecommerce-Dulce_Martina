@@ -36,15 +36,15 @@ export default async function RootLayout({
     <html lang="es">
       <body className="font-sans antialiased" suppressHydrationWarning>
         <AuthProvider>
-          {process.env.NODE_ENV === "development" && (
-            <Script
-              id="dm-shopping-assistant"
-              src="http://localhost:8000/widget/widget.js"
-              data-store-id="dulcemartina"
-              data-title="Asistente de DulceMartina"
-              strategy="afterInteractive"
-            />
-            )}
+        {process.env.NEXT_PUBLIC_CUSTOMER_AGENT_URL && (
+          <Script
+            id="dm-shopping-assistant"
+            src={`${process.env.NEXT_PUBLIC_CUSTOMER_AGENT_URL}/widget/widget.js`}
+            data-store-id="dulcemartina"
+            data-title="Asistente de DulceMartina"
+            strategy="afterInteractive"
+          />
+        )}
           <CartProvider>
             <CartDrawerProvider>
               <Navbar catalogMenu={catalogMenu} />
