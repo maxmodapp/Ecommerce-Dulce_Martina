@@ -8,7 +8,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { CartDrawer } from "@/components/cart-drawer"
 import "./globals.css"
-
+import Script from "next/script"
 const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const _playfair = Playfair_Display({
   subsets: ["latin"],
@@ -36,6 +36,15 @@ export default async function RootLayout({
     <html lang="es">
       <body className="font-sans antialiased" suppressHydrationWarning>
         <AuthProvider>
+          {process.env.NODE_ENV === "development" && (
+            <Script
+              id="dm-shopping-assistant"
+              src="http://localhost:8000/widget/widget.js"
+              data-store-id="dulcemartina"
+              data-title="Asistente de DulceMartina"
+              strategy="afterInteractive"
+            />
+            )}
           <CartProvider>
             <CartDrawerProvider>
               <Navbar catalogMenu={catalogMenu} />
